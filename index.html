@@ -1,0 +1,994 @@
+@ -0,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>National Election Commission</title>
+    <meta name="description" content="Official Election Commission Portal - Register, Check Status, and Guidelines">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --accent-blue: #2563eb;
+            --accent-blue-hover: #1d4ed8;
+            --accent-gold: #fbbf24;
+            --accent-red: #ef4444;
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-dark: #1e293b;
+            --glass-bg: rgba(30, 41, 59, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+            padding: 2rem 1rem;
+        }
+
+        /* Background Styling */
+        .background-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background-color: var(--bg-primary);
+            overflow: hidden;
+        }
+
+        .bg-gradient-1 {
+            position: absolute;
+            top: -20%;
+            left: -10%;
+            width: 70%;
+            height: 70%;
+            background: radial-gradient(circle, rgba(37, 99, 235, 0.2) 0%, rgba(15, 23, 42, 0) 70%);
+            border-radius: 50%;
+            filter: blur(80px);
+        }
+
+        .bg-gradient-2 {
+            position: absolute;
+            bottom: -20%;
+            right: -10%;
+            width: 60%;
+            height: 60%;
+            background: radial-gradient(circle, rgba(251, 191, 36, 0.15) 0%, rgba(15, 23, 42, 0) 70%);
+            border-radius: 50%;
+            filter: blur(80px);
+        }
+
+        .bg-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+            background-size: 30px 30px;
+            opacity: 0.5;
+        }
+
+        /* Main Container */
+        .portal-container {
+            width: 100%;
+            max-width: 1000px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            box-shadow: var(--glass-shadow);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* Header */
+        .portal-header {
+            text-align: center;
+            padding: 3rem 2rem 2rem;
+            background: linear-gradient(to bottom, rgba(37, 99, 235, 0.1) 0%, transparent 100%);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .emblem-container {
+            margin-bottom: 1rem;
+        }
+
+        .emblem-icon {
+            font-size: 3.5rem;
+            color: var(--accent-gold);
+            text-shadow: 0 0 20px rgba(251, 191, 36, 0.4);
+        }
+
+        .portal-header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(to right, #fff, #cbd5e1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .slogan-container {
+            margin-top: 1rem;
+        }
+
+        .slogan {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--accent-gold);
+            font-style: italic;
+            margin-bottom: 0.5rem;
+        }
+
+        .sub-slogan {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* Navigation */
+        .portal-nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            padding: 1.5rem;
+            background: rgba(15, 23, 42, 0.4);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            padding: 0.75rem 1.5rem;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-btn:hover {
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-btn.active {
+            background: var(--accent-blue);
+            color: white;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
+        }
+
+        /* Sections */
+        .sections-container {
+            padding: 2.5rem;
+            position: relative;
+            min-height: 400px;
+        }
+
+        .portal-section {
+            display: none;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .portal-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-header {
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .section-header h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            color: var(--text-primary);
+        }
+
+        .section-header p {
+            color: var(--text-secondary);
+        }
+
+        /* Guidelines Cards */
+        .guideline-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .rule-card {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            display: flex;
+            gap: 1rem;
+            transition: var(--transition);
+        }
+
+        .rule-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .rule-card.critical {
+            border-left: 4px solid var(--accent-red);
+        }
+
+        .rule-card.critical .rule-icon {
+            color: var(--accent-red);
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        .rule-icon {
+            font-size: 1.5rem;
+            color: var(--accent-blue);
+            background: rgba(37, 99, 235, 0.1);
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .rule-content h4 {
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .rule-content p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        /* Forms */
+        .election-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(15, 23, 42, 0.4);
+            padding: 2rem;
+            border-radius: 16px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 1rem;
+            color: var(--text-secondary);
+        }
+
+        .input-wrapper input,
+        .input-wrapper textarea {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            padding: 0.75rem 1rem 0.75rem 2.5rem;
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .input-wrapper.textarea-wrapper i {
+            top: 1rem;
+        }
+
+        .input-wrapper input:focus,
+        .input-wrapper textarea:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+        }
+
+        .file-upload-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100px;
+            border: 2px dashed var(--glass-border);
+            border-radius: 8px;
+            background: rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .file-upload-wrapper:hover {
+            border-color: var(--accent-blue);
+            background: rgba(37, 99, 235, 0.05);
+        }
+
+        .file-upload-wrapper input[type="file"] {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+            z-index: 2;
+        }
+
+        .file-upload-design {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            color: var(--text-secondary);
+            pointer-events: none;
+        }
+
+        .file-upload-design i {
+            font-size: 1.5rem;
+            color: var(--accent-blue);
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+        }
+
+        .primary-btn {
+            background: var(--accent-blue);
+            color: white;
+            width: 100%;
+        }
+
+        .primary-btn:hover {
+            background: var(--accent-blue-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+
+        .form-actions {
+            margin-top: 2rem;
+        }
+
+        /* Status Result */
+        .status-result {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            border-radius: 12px;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid var(--glass-border);
+            animation: fadeIn 0.3s;
+        }
+
+        .status-card {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .status-icon {
+            font-size: 2.5rem;
+        }
+
+        .status-icon.eligible {
+            color: #10b981;
+        }
+
+        .status-icon.pending {
+            color: var(--accent-gold);
+        }
+
+        .status-details h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .status-details p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Voters Table */
+        .search-box {
+            max-width: 400px;
+            margin: 0 auto 1.5rem;
+        }
+
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+            background: rgba(15, 23, 42, 0.4);
+            border-radius: 12px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .voters-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        .voters-table th,
+        .voters-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .voters-table th {
+            background: rgba(0, 0, 0, 0.2);
+            color: var(--text-secondary);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        .voters-table tr:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .badge.active {
+            background: rgba(16, 185, 129, 0.1);
+            color: #10b981;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-secondary);
+        }
+
+        .no-results i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        /* Alert Messages */
+        .alert {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .alert.success {
+            background: rgba(16, 185, 129, 0.1);
+            color: #10b981;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        /* Footer */
+        .portal-footer {
+            padding: 1.5rem;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.2);
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .portal-footer p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-warning {
+            color: var(--accent-red) !important;
+            font-size: 0.8rem !important;
+            font-weight: 600;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .portal-header h1 {
+                font-size: 1.8rem;
+            }
+
+            .slogan {
+                font-size: 1.2rem;
+            }
+
+            .sections-container {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="background-wrapper">
+        <div class="bg-gradient-1"></div>
+        <div class="bg-gradient-2"></div>
+        <div class="bg-pattern"></div>
+    </div>
+
+    <main class="portal-container glass-panel">
+        <header class="portal-header">
+            <div class="emblem-container">
+                <i class="fas fa-landmark emblem-icon"></i>
+            </div>
+            <h1>ELECTION COMMISSION</h1>
+            <div class="slogan-container">
+                <h2 class="slogan">"Your Voice, Your Power, Our Future."</h2>
+                <p class="sub-slogan">Ensuring Free, Fair, and Transparent Elections.</p>
+            </div>
+        </header>
+
+        <nav class="portal-nav">
+            <button class="nav-btn active" data-target="guidelines" aria-label="View Guidelines">
+                <i class="fas fa-gavel"></i> <span>Guidelines</span>
+            </button>
+            <button class="nav-btn" data-target="registration" aria-label="Register to Vote">
+                <i class="fas fa-user-plus"></i> <span>Registration</span>
+            </button>
+            <button class="nav-btn" data-target="status" aria-label="Check Vote Status">
+                <i class="fas fa-check-circle"></i> <span>Check Status</span>
+            </button>
+            <button class="nav-btn" data-target="voters" aria-label="Eligible Voters List">
+                <i class="fas fa-users"></i> <span>Eligible Voters</span>
+            </button>
+        </nav>
+
+        <div class="sections-container">
+            <!-- Guidelines Section -->
+            <section id="guidelines" class="portal-section active">
+                <div class="section-header">
+                    <h3><i class="fas fa-shield-alt"></i> Strict Election Guidelines</h3>
+                    <p>The Election Commission maintains zero tolerance for electoral malpractice. Read the rules
+                        carefully.</p>
+                </div>
+
+                <div class="guideline-cards">
+                    <div class="rule-card critical">
+                        <div class="rule-icon"><i class="fas fa-ban"></i></div>
+                        <div class="rule-content">
+                            <h4>Zero Tolerance for Fraud</h4>
+                            <p>Impersonation (bogus voting) or attempting to vote multiple times is a severe criminal
+                                offense punishable by strict imprisonment and heavy fines.</p>
+                        </div>
+                    </div>
+                    <div class="rule-card">
+                        <div class="rule-icon"><i class="fas fa-id-card-alt"></i></div>
+                        <div class="rule-content">
+                            <h4>Valid ID Mandatory</h4>
+                            <p>Voters must physically present their original, valid government-issued Voter ID card at
+                                the polling booth. No exceptions.</p>
+                        </div>
+                    </div>
+                    <div class="rule-card">
+                        <div class="rule-icon"><i class="fas fa-bullhorn"></i></div>
+                        <div class="rule-content">
+                            <h4>No Campaigning Zone</h4>
+                            <p>All political campaigning, canvassing, or wearing party symbols is strictly prohibited
+                                within a 100-meter radius of the polling station.</p>
+                        </div>
+                    </div>
+                    <div class="rule-card">
+                        <div class="rule-icon"><i class="fas fa-mobile-alt"></i></div>
+                        <div class="rule-content">
+                            <h4>Electronic Device Ban</h4>
+                            <p>Mobile phones, cameras, smartwatches, and any recording devices are strictly forbidden
+                                inside the voting compartment to ensure ballot secrecy.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Registration Section -->
+            <section id="registration" class="portal-section hidden">
+                <div class="section-header">
+                    <h3><i class="fas fa-user-edit"></i> New Voter Registration</h3>
+                    <p>Register to exercise your democratic right. Please fill out all details accurately.</p>
+                </div>
+
+                <form class="election-form" id="reg-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="reg-name">Full Legal Name</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-user"></i>
+                                <input type="text" id="reg-name" required
+                                    placeholder="Enter name as per official records">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-dob">Date of Birth</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-calendar-alt"></i>
+                                <input type="date" id="reg-dob" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg-address">Residential Address</label>
+                        <div class="input-wrapper textarea-wrapper">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <textarea id="reg-address" rows="3" required
+                                placeholder="Enter complete residential address"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg-id">Upload Address Proof (PDF/JPG)</label>
+                        <div class="file-upload-wrapper">
+                            <input type="file" id="reg-id" required accept=".pdf,.jpg,.jpeg,.png">
+                            <div class="file-upload-design">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <span>Click to browse or drag file here</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn primary-btn"><i class="fas fa-paper-plane"></i> Submit
+                            Application</button>
+                    </div>
+                </form>
+                <div id="reg-message" class="alert hidden"></div>
+            </section>
+
+            <!-- Check Status Section -->
+            <section id="status" class="portal-section hidden">
+                <div class="section-header">
+                    <h3><i class="fas fa-search-location"></i> Check Voting Status</h3>
+                    <p>Verify your voter registration status and find your polling booth.</p>
+                </div>
+
+                <div class="status-container">
+                    <form class="election-form" id="status-form">
+                        <div class="form-group">
+                            <label for="voter-epic">Voter ID Number (EPIC)</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-id-badge"></i>
+                                <input type="text" id="voter-epic" required placeholder="e.g. ABC1234567"
+                                    pattern="[A-Za-z0-9]+" title="Alphanumeric Voter ID">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="voter-auth">Authentication PIN (Use 1234)</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" id="voter-auth" required placeholder="Enter 4-digit PIN"
+                                    pattern="[0-9]{4}" title="4-digit Security PIN">
+                            </div>
+                        </div>
+                        <div class="form-group checkbox-group"
+                            style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1.5rem;">
+                            <input type="checkbox" id="near-booth-check"
+                                style="width: auto; margin: 0; transform: scale(1.2); cursor: pointer;">
+                            <label for="near-booth-check" style="margin: 0; cursor: pointer;">Show Nearby Poll
+                                Booths</label>
+                        </div>
+                        <button type="submit" class="btn primary-btn"><i class="fas fa-search"></i> Check
+                            Status</button>
+                    </form>
+
+                    <div id="status-result" class="status-result hidden">
+                        <!-- Content populated via JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Eligible Voters Section -->
+            <section id="voters" class="portal-section hidden">
+                <div class="section-header">
+                    <h3><i class="fas fa-list"></i> Electoral Roll (Public View)</h3>
+                    <p>Search the public directory of eligible voters in your constituency.</p>
+                </div>
+
+                <div class="search-box">
+                    <div class="input-wrapper">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="voter-search" placeholder="Search by name, ID, or constituency...">
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table class="voters-table">
+                        <thead>
+                            <tr>
+                                <th>Voter ID</th>
+                                <th>Full Name</th>
+                                <th>Constituency</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="voter-tbody">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+                <div id="no-results" class="no-results hidden">
+                    <i class="fas fa-user-slash"></i>
+                    <p>No voters found matching your search.</p>
+                </div>
+            </section>
+        </div>
+
+        <footer class="portal-footer">
+            <p>&copy; 2026 National Election Commission. All rights reserved.</p>
+            <p class="footer-warning">Warning: Unauthorized access or tampering with this system is a federal offense.
+            </p>
+        </footer>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Tab Navigation Logic
+            const navButtons = document.querySelectorAll('.nav-btn');
+            const sections = document.querySelectorAll('.portal-section');
+
+            navButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Remove active class from all
+                    navButtons.forEach(b => b.classList.remove('active'));
+                    sections.forEach(s => s.classList.remove('active'));
+
+                    // Add active class to clicked button and target section
+                    btn.classList.add('active');
+                    const targetId = btn.getAttribute('data-target');
+                    document.getElementById(targetId).classList.add('active');
+                });
+            });
+
+            // 2. Registration Form Logic
+            const regForm = document.getElementById('reg-form');
+            const regMessage = document.getElementById('reg-message');
+
+            regForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                // Mock API Call delay
+                const btn = regForm.querySelector('button[type="submit"]');
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+                btn.disabled = true;
+
+                setTimeout(() => {
+                    regMessage.innerHTML = '<i class="fas fa-check-circle"></i> Registration Application Submitted Successfully. Your Application ID is #ELEC' + Math.floor(Math.random() * 90000 + 10000);
+                    regMessage.className = 'alert success';
+                    regMessage.classList.remove('hidden');
+                    regForm.reset();
+
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+
+                    // Hide message after 5 seconds
+                    setTimeout(() => {
+                        regMessage.classList.add('hidden');
+                    }, 5000);
+                }, 1500);
+            });
+
+            // 3. Status Check Logic
+            const statusForm = document.getElementById('status-form');
+            const statusResult = document.getElementById('status-result');
+
+            statusForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const epicInput = document.getElementById('voter-epic').value.trim().toUpperCase();
+                const authPinInput = document.getElementById('voter-auth').value.trim();
+                const wantNearBooth = document.getElementById('near-booth-check').checked;
+
+                const btn = statusForm.querySelector('button[type="submit"]');
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Authenticating...';
+                btn.disabled = true;
+
+                setTimeout(() => {
+                    statusResult.classList.remove('hidden');
+
+                    // Authentication check
+                    if (authPinInput !== '1234') {
+                        statusResult.innerHTML = `
+                            <div class="status-card">
+                                <div class="status-icon pending" style="color: var(--accent-red)"><i class="fas fa-times-circle"></i></div>
+                                <div class="status-details" style="width: 100%;">
+                                    <h4 style="color: var(--accent-red)">Authentication Failed</h4>
+                                    <p>The PIN provided is incorrect. Access denied.</p>
+                                </div>
+                            </div>
+                        `;
+                    } else {
+                        // Mock logic: if ends in even number, eligible, else pending
+                        const lastChar = epicInput.slice(-1);
+                        const isEligible = !isNaN(lastChar) ? parseInt(lastChar) % 2 === 0 : true;
+
+                        let boothInfo = '<p><strong>Polling Booth:</strong> Ward 42, Central School</p>';
+                        if (wantNearBooth) {
+                            boothInfo += `
+                                <div style="margin-top: 1rem; padding: 1rem; background: rgba(37,99,235,0.1); border-radius: 8px; border: 1px solid rgba(37,99,235,0.2);">
+                                    <h5 style="margin-bottom: 0.5rem; color: var(--text-primary);"><i class="fas fa-map-marker-alt" style="color: var(--accent-blue);"></i> Nearby Alternative Booths</h5>
+                                    <ul style="list-style-type: none; color: var(--text-secondary); font-size: 0.9rem;">
+                                        <li style="margin-bottom: 0.25rem;">• City Hall Annex (0.8 km)</li>
+                                        <li>• Community Center West (1.2 km)</li>
+                                    </ul>
+                                </div>
+                            `;
+                        }
+
+                        if (isEligible) {
+                            statusResult.innerHTML = `
+                                <div class="status-card">
+                                    <div class="status-icon eligible"><i class="fas fa-check-circle"></i></div>
+                                    <div class="status-details" style="width: 100%;">
+                                        <h4>Status: Active & Eligible</h4>
+                                        <p><strong>EPIC:</strong> ${epicInput}</p>
+                                        ${boothInfo}
+                                    </div>
+                                </div>
+                            `;
+                        } else {
+                            statusResult.innerHTML = `
+                                <div class="status-card">
+                                    <div class="status-icon pending"><i class="fas fa-clock"></i></div>
+                                    <div class="status-details" style="width: 100%;">
+                                        <h4>Status: Verification Pending</h4>
+                                        <p><strong>EPIC:</strong> ${epicInput}</p>
+                                        <p>Your application is currently under review by the Electoral Registration Officer.</p>
+                                    </div>
+                                </div>
+                            `;
+                        }
+                    }
+
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                }, 1000);
+            });
+
+            // 4. Voters List & Search Logic
+            const mockVoters = [
+                { id: 'ABC1234567', name: 'Aarav Sharma', constituency: 'Mumbai South', status: 'Active' },
+                { id: 'XYZ9876543', name: 'Priya Patel', constituency: 'Ahmedabad West', status: 'Active' },
+                { id: 'MNO4567890', name: 'Rahul Verma', constituency: 'Delhi New', status: 'Active' },
+                { id: 'DEF2345678', name: 'Anita Desai', constituency: 'Bangalore Central', status: 'Active' },
+                { id: 'GHI3456789', name: 'Vikram Singh', constituency: 'Jaipur Urban', status: 'Active' },
+                { id: 'JKL4567890', name: 'Neha Gupta', constituency: 'Lucknow East', status: 'Active' },
+                { id: 'PQR5678901', name: 'Arjun Reddy', constituency: 'Hyderabad North', status: 'Active' }
+            ];
+
+            const voterTbody = document.getElementById('voter-tbody');
+            const searchInput = document.getElementById('voter-search');
+            const noResults = document.getElementById('no-results');
+
+            function renderVoters(voters) {
+                voterTbody.innerHTML = '';
+
+                if (voters.length === 0) {
+                    noResults.classList.remove('hidden');
+                    document.querySelector('.voters-table').classList.add('hidden');
+                } else {
+                    noResults.classList.add('hidden');
+                    document.querySelector('.voters-table').classList.remove('hidden');
+
+                    voters.forEach(voter => {
+                        const tr = document.createElement('tr');
+                        tr.innerHTML = `
+                            <td><strong>${voter.id}</strong></td>
+                            <td>${voter.name}</td>
+                            <td>${voter.constituency}</td>
+                            <td><span class="badge active">${voter.status}</span></td>
+                        `;
+                        voterTbody.appendChild(tr);
+                    });
+                }
+            }
+
+            // Initial render
+            renderVoters(mockVoters);
+
+            // Search functionality
+            searchInput.addEventListener('input', (e) => {
+                const term = e.target.value.toLowerCase();
+                const filtered = mockVoters.filter(v =>
+                    v.name.toLowerCase().includes(term) ||
+                    v.id.toLowerCase().includes(term) ||
+                    v.constituency.toLowerCase().includes(term)
+                );
+                renderVoters(filtered);
+            });
+        });
+    </script>
+</body>
+
+</html>
